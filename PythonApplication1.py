@@ -96,7 +96,7 @@ generals = {
     }
 tab1, tab2 = st.tabs(["Полководцы", "Ход боевых действий 1914 г."])
 with tab1:
-    st.metric(label="Полководцев и командующих в базе", vaiue=len(generals))
+    st.metric(label="Полководцев и командующих в базе", value=len(generals))
     search_query = st.text_input("Поиск полководца по фамилии или имени:")
     selected_level = st.selectbox(
         "Выбери уровень командования:",
