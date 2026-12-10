@@ -127,7 +127,7 @@ generals = {
         "level":"Фронты и армии",
         "side":"Центральные державы"
      },
-     
+
     }
 tab1, tab2, tab3 = st.tabs(["Полководцы", "Ход боевых действий 1914 г.", "Викторина"])
 with tab1:
@@ -143,8 +143,8 @@ with tab1:
         ["Все полководцы", "Фронты и армии", "Корпуса", "Дивизии", "Бригады", "Полки", "Батальоны", "Дивизии и полки", "Полки и батальоны", "Корпуса и дивизии", "Дивизии и бригады", "Бригады и полки"]
     )
     for name, data in generals.items():
-        side = data.get("Сторона", "Русская армия")
-        if selected_side == "Все стороны" or data.get("level") == selected_level:
+        side = data.get("side", "Русская армия")
+        if selected_side == "Все стороны" or data.get("level") == selected_side:
          if selected_level =="Все полководцы" or data.get("level") == selected_level:
           if search_query.lower() in name.lower():
            if st.button(name):
