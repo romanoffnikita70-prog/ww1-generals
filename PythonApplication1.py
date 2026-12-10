@@ -144,7 +144,7 @@ with tab1:
     )
     for name, data in generals.items():
         side = data.get("side", "Русская армия")
-        if selected_side == "Все стороны" or data.get("level") == selected_side:
+        if selected_side == "Все стороны" or side == selected_side:
          if selected_level =="Все полководцы" or data.get("level") == selected_level:
           if search_query.lower() in name.lower():
            if st.button(name):
