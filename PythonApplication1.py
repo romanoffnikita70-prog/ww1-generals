@@ -115,20 +115,39 @@ generals = {
         "photo":"https://thumb.wikimedia.org/wikipedia/ru/thumb/3/31/Генерал_Баратов.jpg/500px-Генерал_Баратов.jpg?utm_source=ru.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
         "level":"Корпуса и дивизии"
      },
+     "Август Фон Макензен":{
+        "info":"Германский генерал-фельдмаршал, один из самых опасных и талантливых полководцев Центральных держав на Восточном фронте (и на Балканском). В начале войны комнадовал 17-м армейским корпусом в Восточной Пруссии (сражение при Гумбиннене), а затем 9-й армией в Варшавско-Ивангородской и Лодзийской операциях. Весной 1915 года возглавил 11-ю германскую армию и осуществил знаменитый Горлицкий прорыв, вынудивший Русскую армию оставить Галицию и Польшу.",
+        "photo":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Marshall_Von_Mackensen_LCCN2014717923.jpg/250px-Marshall_Von_Mackensen_LCCN2014717923.jpg?utm_source=ru.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+        "level":"Фронты и армии",
+        "side":"Центральные державы"
+     },
+     "Франц Конрад фон Хётцендорф":{
+        "info":"Австро-венгерский фельдмаршал и начальник Генерального штаба вооруженных сил Австро-Венгрии (1912-1917), главный военный стратег двуединой монархии. Ярый сторонник превентивной войны, разработчик планов наступления в Галиции и Карпатах. Несмотря на глубокий стратегическйи ум, его склонность к сложным охватывающим манёврам без учёта реальных сил привела к катастрофическим потерям кадровой австро-венгерской армии в Галицийской битве 1914 года и Карпатской операции, также он не смог прорваться за реку Исонзо на Итальянском фронте.",
+        "photo":"https://avatars.mds.yandex.net/i?id=126af1aaf1988f1e8daf90344e7f10dd771ac820-5870583-images-thumbs&n=13",
+        "level":"Фронты и армии",
+        "side":"Центральные державы"
+     },
      
     }
 tab1, tab2, tab3 = st.tabs(["Полководцы", "Ход боевых действий 1914 г.", "Викторина"])
 with tab1:
     st.metric(label="Полководцев и командующих в базе", value=len(generals))
+    selected_side = st.radio(
+       "Выбери сторону конфликта:",
+       ["Все стороны", "Русская армия", "Центральные державы"],
+       horizontal=True
+    )
     search_query = st.text_input("Поиск полководца по фамилии или имени:")
     selected_level = st.selectbox(
         "Выбери уровень командования:",
         ["Все полководцы", "Фронты и армии", "Корпуса", "Дивизии", "Бригады", "Полки", "Батальоны", "Дивизии и полки", "Полки и батальоны", "Корпуса и дивизии", "Дивизии и бригады", "Бригады и полки"]
     )
     for name, data in generals.items():
-        if selected_level =="Все полководцы" or data.get("level") == selected_level:
-         if search_query.lower() in name.lower():
-          if st.button(name):
+        side = data.get("Сторона", "Русская армия")
+        if selected_side == "Все стороны" or data.get("level") == selected_level:
+         if selected_level =="Все полководцы" or data.get("level") == selected_level:
+          if search_query.lower() in name.lower():
+           if st.button(name):
             col1, col2 = st.columns ([1, 2])
             with col1 :
                 st.image(data["photo"], width=180)
